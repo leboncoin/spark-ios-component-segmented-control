@@ -5,18 +5,18 @@ import PackageDescription
 
 // swiftlint:disable all
 let package = Package(
-    name: "SparkComponent___COMPONENT_NAME___",
+    name: "SparkComponentSegmentedControl",
     platforms: [
         .iOS(.v16)
     ],
     products: [
         .library(
-            name: "SparkComponent___COMPONENT_NAME___",
-            targets: ["SparkComponent___COMPONENT_NAME___"]
+            name: "SparkComponentSegmentedControl",
+            targets: ["SparkComponentSegmentedControl"]
         ),
         .library(
-            name: "SparkComponent___COMPONENT_NAME___Testing",
-            targets: ["SparkComponent___COMPONENT_NAME___Testing"]
+            name: "SparkComponentSegmentedControlTesting",
+            targets: ["SparkComponentSegmentedControlTesting"]
         )
     ],
     dependencies: [
@@ -33,7 +33,7 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "SparkComponent___COMPONENT_NAME___",
+            name: "SparkComponentSegmentedControl",
             dependencies: [
                 .product(
                     name: "SparkCommon",
@@ -47,9 +47,9 @@ let package = Package(
             path: "Sources/Core"
         ),
         .target(
-            name: "SparkComponent___COMPONENT_NAME___Testing",
+            name: "SparkComponentSegmentedControlTesting",
             dependencies: [
-                "SparkComponent___COMPONENT_NAME___",
+                "SparkComponentSegmentedControl",
                 .product(
                     name: "SparkCommon",
                     package: "spark-ios-common"
@@ -70,10 +70,10 @@ let package = Package(
             path: "Sources/Testing"
         ),
         .testTarget(
-            name: "SparkComponent___COMPONENT_NAME___UnitTests",
+            name: "SparkComponentSegmentedControlUnitTests",
             dependencies: [
-                "SparkComponent___COMPONENT_NAME___",
-                "SparkComponent___COMPONENT_NAME___Testing",
+                "SparkComponentSegmentedControl",
+                "SparkComponentSegmentedControlTesting",
                 .product(
                     name: "SparkCommonTesting",
                     package: "spark-ios-common"
@@ -86,10 +86,10 @@ let package = Package(
             path: "Tests/UnitTests"
         ),
         .testTarget(
-            name: "SparkComponent___COMPONENT_NAME___SnapshotTests",
+            name: "SparkComponentSegmentedControlSnapshotTests",
             dependencies: [
-                "SparkComponent___COMPONENT_NAME___",
-                "SparkComponent___COMPONENT_NAME___Testing",
+                "SparkComponentSegmentedControl",
+                "SparkComponentSegmentedControlTesting",
                 .product(
                     name: "SparkCommonSnapshotTesting",
                     package: "spark-ios-common"
