@@ -268,9 +268,41 @@ struct SegmentedControlViewModelTests {
         let result = viewModel.getDisplayTags(from: tags)
 
         // THEN
-        #expect(stub.getDisplayTagsUseCaseMock.executeWithTagsCallsCount == 1)
-        #expect(stub.getDisplayTagsUseCaseMock.executeWithTagsReceivedTags == tags)
-        #expect(result == stub.expectedDisplayTags)
+        SegmentedControlGetDisplayTagsUseCaseableMockTest.expect(
+            stub.getDisplayTagsUseCaseMock,
+            expectedNumberOfCalls: 1,
+            givenTags: tags,
+            expectedReturnValue: stub.expectedDisplayTags
+        )
+    }
+
+    // MARK: - GetIsVerticalSeparator
+
+    @Test("GetIsVerticalSeparator should call use case and return result")
+    func getIsVerticalSeparatorShouldCallUseCaseAndReturnResult() {
+        // GIVEN
+        let stub = Stub()
+        let viewModel = stub.viewModel
+        let tags = 6
+        let horizontalTags = 3
+        let columnIndex = 1
+
+        // WHEN
+        let result = viewModel.getIsVerticalSeparator(
+            tags: tags,
+            horizontalTags: horizontalTags,
+            columnIndex: columnIndex
+        )
+
+        // THEN
+        SegmentedControlGetIsVerticalSeparatorUseCaseableMockTest.expect(
+            stub.getIsVerticalSeparatorUseCaseMock,
+            expectedNumberOfCalls: 1,
+            givenTags: tags,
+            givenHorizontalTags: horizontalTags,
+            givenColumnIndex: columnIndex,
+            expectedReturnValue: stub.expectedIsVerticalSeparator
+        )
     }
 }
 
@@ -306,6 +338,7 @@ private final class Stub {
     )
     let expectedDim: CGFloat = 0.4
     let expectedDisplayTags: [[AnyHashable]] = [[0, 1, 2], [3, 4]]
+    let expectedIsVerticalSeparator: Bool = true
 
     // MARK: - Use Case Mocks
 
@@ -314,6 +347,7 @@ private final class Stub {
     let getLayoutUseCaseMock: SegmentedControlGetLayoutUseCaseableGeneratedMock
     let getDimUseCaseMock: SegmentedControlGetDimUseCaseableGeneratedMock
     let getDisplayTagsUseCaseMock: SegmentedControlGetDisplayTagsUseCaseableGeneratedMock
+    let getIsVerticalSeparatorUseCaseMock: SegmentedControlGetIsVerticalSeparatorUseCaseableGeneratedMock
 
     // MARK: - ViewModel
 
@@ -337,12 +371,16 @@ private final class Stub {
         let getDisplayTagsUseCaseMock = SegmentedControlGetDisplayTagsUseCaseableGeneratedMock()
         getDisplayTagsUseCaseMock.executeWithTagsReturnValue = self.expectedDisplayTags
 
+        let getIsVerticalSeparatorUseCaseMock = SegmentedControlGetIsVerticalSeparatorUseCaseableGeneratedMock()
+        getIsVerticalSeparatorUseCaseMock.executeWithTagsAndHorizontalTagsAndColumnIndexReturnValue = self.expectedIsVerticalSeparator
+
         self.viewModel = SegmentedControlViewModel(
             getColorsUseCase: getColorsUseCaseMock,
             getBorderUseCase: getBorderUseCaseMock,
             getLayoutUseCase: getLayoutUseCaseMock,
             getDimUseCase: getDimUseCaseMock,
-            getDisplayTagsUseCase: getDisplayTagsUseCaseMock
+            getDisplayTagsUseCase: getDisplayTagsUseCaseMock,
+            getIsVerticalSeparatorUseCase: getIsVerticalSeparatorUseCaseMock
         )
 
         self.getBorderUseCaseMock = getBorderUseCaseMock
@@ -350,6 +388,7 @@ private final class Stub {
         self.getLayoutUseCaseMock = getLayoutUseCaseMock
         self.getDimUseCaseMock = getDimUseCaseMock
         self.getDisplayTagsUseCaseMock = getDisplayTagsUseCaseMock
+        self.getIsVerticalSeparatorUseCaseMock = getIsVerticalSeparatorUseCaseMock
     }
 
     // MARK: - Methods
@@ -360,6 +399,7 @@ private final class Stub {
         self.getLayoutUseCaseMock.reset()
         self.getDimUseCaseMock.reset()
         self.getDisplayTagsUseCaseMock.reset()
+        self.getIsVerticalSeparatorUseCaseMock.reset()
     }
 }
 
@@ -412,6 +452,11 @@ private func expectNotCalled(
     SegmentedControlGetDisplayTagsUseCaseableMockTest.expectCalled(
         stub.getDisplayTagsUseCaseMock,
         executeWithTagsCalled: false
+    )
+
+    SegmentedControlGetIsVerticalSeparatorUseCaseableMockTest.expectCalled(
+        stub.getIsVerticalSeparatorUseCaseMock,
+        executeWithTagsAndHorizontalTagsAndColumnIndexCalled: false
     )
 }
 
