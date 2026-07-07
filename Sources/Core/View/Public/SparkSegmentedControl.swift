@@ -240,7 +240,11 @@ public struct SparkSegmentedControl<SelectionValue, Content>: View where Selecti
                         .id(tag)
 
                         // Vertical Separator
-                        if tags.count > 1, columnIndex < tags.count - 1 {
+                        if self.viewModel.getIsVerticalSeparator(
+                            tags: self.tags.count,
+                            horizontalTags: tags.count,
+                            columnIndex: columnIndex
+                        ) {
                             Rectangle()
                                 .fill(self.viewModel.colors.separatorColorToken)
                                 .frame(
@@ -261,6 +265,7 @@ public struct SparkSegmentedControl<SelectionValue, Content>: View where Selecti
                 }
             }
         }
+        .background(self.viewModel.colors.backgroundColorToken)
         .sparkBorder(
             width: self.viewModel.border.width,
             radius: self.viewModel.border.radius,
@@ -305,7 +310,9 @@ public struct SparkSegmentedControl<SelectionValue, Content>: View where Selecti
 
         return Button {
             withOptionalAnimation(.easeInOut(duration: SegmentedControlConstants.animationDuration)) {
-                if !self.showAccessibilityList, let tagValue = tag.base as? SelectionValue {
+                if !self.showAccessibilityList,
+                   let tagValue = tag.base as? SelectionValue,
+                   self.selection != tagValue {
                     self.selection = tagValue
                 }
             }
@@ -352,7 +359,8 @@ public struct SparkSegmentedControl<SelectionValue, Content>: View where Selecti
 
                     Button {
                         withOptionalAnimation(.easeInOut(duration: SegmentedControlConstants.animationDuration)) {
-                            if let tagValue = tag.base as? SelectionValue {
+                            if let tagValue = tag.base as? SelectionValue,
+                               self.selection != tagValue {
                                 self.selection = tagValue
                             }
                         }

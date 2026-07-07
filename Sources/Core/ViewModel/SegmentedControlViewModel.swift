@@ -51,6 +51,7 @@ final class SegmentedControlViewModel: ObservableObject {
     private let getLayoutUseCase: any SegmentedControlGetLayoutUseCaseable
     private let getDimUseCase: any SegmentedControlGetDimUseCaseable
     private let getDisplayTagsUseCase: any SegmentedControlGetDisplayTagsUseCaseable
+    private let getIsVerticalSeparatorUseCase: any SegmentedControlGetIsVerticalSeparatorUseCaseable
 
     // MARK: - Initialization
 
@@ -59,13 +60,15 @@ final class SegmentedControlViewModel: ObservableObject {
         getBorderUseCase: any SegmentedControlGetBorderUseCaseable = SegmentedControlGetBorderUseCase(),
         getLayoutUseCase: any SegmentedControlGetLayoutUseCaseable = SegmentedControlGetLayoutUseCase(),
         getDimUseCase: any SegmentedControlGetDimUseCaseable = SegmentedControlGetDimUseCase(),
-        getDisplayTagsUseCase: any SegmentedControlGetDisplayTagsUseCaseable = SegmentedControlGetDisplayTagsUseCase()
+        getDisplayTagsUseCase: any SegmentedControlGetDisplayTagsUseCaseable = SegmentedControlGetDisplayTagsUseCase(),
+        getIsVerticalSeparatorUseCase: any SegmentedControlGetIsVerticalSeparatorUseCaseable = SegmentedControlGetIsVerticalSeparatorUseCase()
     ) {
         self.getColorsUseCase = getColorsUseCase
         self.getBorderUseCase = getBorderUseCase
         self.getLayoutUseCase = getLayoutUseCase
         self.getDimUseCase = getDimUseCase
         self.getDisplayTagsUseCase = getDisplayTagsUseCase
+        self.getIsVerticalSeparatorUseCase = getIsVerticalSeparatorUseCase
     }
 
     // MARK: - Setup
@@ -118,5 +121,17 @@ final class SegmentedControlViewModel: ObservableObject {
 
     func getDisplayTags(from tags: [AnyHashable]) -> [[AnyHashable]] {
         return self.getDisplayTagsUseCase.execute(tags: tags)
+    }
+
+    func getIsVerticalSeparator(
+        tags: Int,
+        horizontalTags: Int,
+        columnIndex: Int
+    ) -> Bool {
+        return self.getIsVerticalSeparatorUseCase.execute(
+            tags: tags,
+            horizontalTags: horizontalTags,
+            columnIndex: columnIndex
+        )
     }
 }
