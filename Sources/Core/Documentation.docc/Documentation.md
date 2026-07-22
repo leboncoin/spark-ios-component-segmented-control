@@ -16,6 +16,23 @@ A segmented control is a linear set of **two to eight segments**, each of which 
 
 - On SwiftUI, you need to use the ``SparkSegmentedControl`` View with ``SparkSegmentedControlItem`` instances.
 
+### Snasphots Testing
+
+If you add a snapshots testing for a view which contains the ``SparkSegmentedControl``, you must add on your snapshots view this line :
+```swift
+.sparkIsSnapshot(true)
+```
+
+Example :
+```swift
+import SparkCommon // Needed
+
+let view = MyViewWithSegmentedControl()
+    .sparkIsSnapshot(true) // Magic is here
+
+self.assertSnapshot(matching: view)
+```
+
 ### Rendering
 
 #### Content Types
